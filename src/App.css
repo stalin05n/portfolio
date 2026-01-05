@@ -1,0 +1,580 @@
+/* =========================
+   COLOR THEME
+========================= */
+:root {
+  --bg-main: #020617;
+  --bg-glass: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.15);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --primary: #22d3ee;     /* cyan */
+  --secondary: #a78bfa;   /* violet */
+  --accent: #f472b6;      /* pink */
+
+  --gradient-main: linear-gradient(135deg, #22d3ee, #a78bfa);
+  --gradient-hover: linear-gradient(135deg, #f472b6, #22d3ee);
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Inter", sans-serif;
+  background:
+    radial-gradient(circle at top, #0f172a, #020617 65%);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* =========================
+   PAGE ANIMATION
+========================= */
+.page {
+  padding: 90px 12%;
+  animation: pageFade 0.9s ease forwards;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(16px);
+  background: rgba(2, 6, 23, 0.65);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.navbar h2 {
+  font-weight: 800;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 26px;
+}
+
+.navbar a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+/* =========================
+   HOME
+========================= */
+.home {
+  min-height: 85vh;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-img {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 22px;
+  padding: 4px;
+  background: var(--gradient-main);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.home h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+}
+
+.home h3 {
+  margin-top: 10px;
+  font-size: 1.4rem;
+  color: var(--primary);
+}
+
+.home p {
+  max-width: 520px;
+  margin: 16px auto 28px;
+  color: var(--text-muted);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: var(--gradient-main);
+  color: #020617;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.35);
+}
+
+.btn:hover {
+  background: var(--gradient-hover);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 20px 45px rgba(244, 114, 182, 0.45);
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.btn.outline:hover {
+  background: rgba(34,211,238,0.15);
+}
+/* =========================
+   ABOUT SECTION
+========================= */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-card {
+  max-width: 850px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+  border-radius: 26px;
+  padding: 40px;
+  box-shadow: 0 25px 55px rgba(0,0,0,0.4);
+}
+
+.about-card p {
+  margin-bottom: 18px;
+  line-height: 1.7;
+  color: #9ca3af;
+  font-size: 1rem;
+}
+
+.about-card b {
+  color: #e5e7eb;
+}
+
+.about-intro {
+  font-size: 1.1rem;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 30px 0;
+}
+
+.highlight {
+  background: rgba(255,255,255,0.08);
+  padding: 14px 18px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight span {
+  margin-left: 6px;
+}
+
+.highlight:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(129,140,248,0.4);
+}
+
+.about-goal {
+  margin-top: 10px;
+  font-style: italic;
+  color: #c7d2fe;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-card {
+    padding: 28px;
+  }
+}
+
+/* =========================
+   SECTION TITLE (COMMON)
+========================= */
+.section-title {
+  text-align: center;
+  font-size: 2.3rem;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   SKILL SECTION WRAPPER
+========================= */
+.skill-section {
+  margin-bottom: 60px;
+  padding: 30px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Category title */
+.skill-section h3 {
+  font-size: 1.6rem;
+  margin-bottom: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   SKILL BAR ROW
+========================= */
+.skill-bar {
+  display: grid;
+  grid-template-columns: 120px 1fr 50px;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* Skill name */
+.skill-bar span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+/* Percentage */
+.skill-bar small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-align: right;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+.bar {
+  height: 12px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Glow layer */
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    transparent
+  );
+  opacity: 0.15;
+}
+
+/* Fill animation */
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #818cf8
+  );
+  position: relative;
+  animation: grow 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Glow effect */
+.fill::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  background: rgba(255,255,255,0.5);
+  filter: blur(8px);
+}
+
+/* =========================
+   INDIVIDUAL SKILL %
+========================= */
+.html    { width: 90%; }
+.css     { width: 85%; }
+.react   { width: 80%; }
+
+.node    { width: 85%; }
+.express { width: 80%; }
+
+.mongo   { width: 80%; }
+.redis   { width: 70%; }
+.js { width: 80%; }
+.next { width: 70%; }
+.bootstrap { width: 85%; }
+
+.api { width: 80%; }
+.jwt { width: 75%; }
+.bcrypt { width: 75%; }
+
+.mysql { width: 75%; }
+.dynamo { width: 65%; }
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+
+/* =========================
+   HOVER EFFECT
+========================= */
+.skill-bar:hover .fill {
+  filter: brightness(1.2);
+  box-shadow: 0 0 18px rgba(129, 140, 248, 0.6);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .skill-bar {
+    grid-template-columns: 90px 1fr 40px;
+  }
+
+  .skill-section {
+    padding: 24px;
+  }
+
+  .skill-section h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* =========================
+   PROJECTS SECTION
+========================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  position: relative;
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(56,189,248,0.35),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+}
+
+.project-card h3 {
+  margin-bottom: 12px;
+}
+
+.project-card p {
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+.tech span {
+  display: inline-block;
+  margin: 6px 6px 0 0;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  border-radius: 8px;
+  background: rgba(34,211,238,0.2);
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact-card {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(18px);
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.contact-card p {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+}
+
+.contact-card a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-card a:hover {
+  text-decoration: underline;
+}
+/* =========================
+   CONTACT CARD ANIMATIONS
+========================= */
+
+/* Entry animation */
+.contact-card {
+  animation: contactFadeUp 0.9s ease forwards;
+}
+
+/* Fade + slide on load */
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover animation (lift + glow) */
+.contact-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+    0 35px 70px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(34, 211, 238, 0.45);
+}
+
+/* =========================
+   NAME ANIMATION
+========================= */
+.contact-name {
+  position: relative;
+  animation: nameGlow 2.5s ease-in-out infinite alternate;
+}
+
+/* Subtle glow pulse */
+@keyframes nameGlow {
+  from {
+    text-shadow: 0 0 8px rgba(34,211,238,0.4);
+  }
+  to {
+    text-shadow: 0 0 16px rgba(167,139,250,0.7);
+  }
+}
+
+/* =========================
+   ROW HOVER EFFECT
+========================= */
+.contact-card p {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-card p:hover {
+  transform: translateX(6px);
+  color: #e5e7eb;
+}
+
+/* =========================
+   LINK ANIMATION
+========================= */
+.contact-card a {
+  position: relative;
+}
+
+/* Animated underline */
+.contact-card a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  transition: width 0.3s ease;
+}
+
+.contact-card a:hover::after {
+  width: 100%;
+}
